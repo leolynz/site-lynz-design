@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAS · Case — Lynz Design</title>
+    <link rel="icon" type="image/svg+xml" href="assets/fav-icon-dark.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Anek+Bangla:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; }
+        .font-anek { font-family: 'Anek Bangla', sans-serif; }
+        .font-serif-italic { font-family: 'Instrument Serif', serif; font-style: italic; }
+        .font-source { font-family: 'Source Serif 4', serif; }
+        .gradient-divider { background: linear-gradient(90deg, transparent, #E8E5DF, transparent); }
+        .grain::before {
+            content: ''; position: absolute; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+            opacity: 0.08; mix-blend-mode: overlay; pointer-events: none;
+        }
+        .pulse-signal { animation: pulse 2s ease-in-out infinite; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(0.85); }
+        }
+    </style>
+</head>
+<body class="text-lg leading-relaxed font-normal antialiased selection:bg-[#7835F8] selection:text-white bg-[#FAFAFA] p-4 md:p-8 min-h-screen text-[#171717]">
+
+    <!-- ============ ROUNDED MASTER CONTAINER ============ -->
+    <div class="relative max-w-7xl mx-auto shadow-[0_2.8px_2.2px_rgba(0,_0,_0,_0.034),_0_6.7px_5.3px_rgba(0,_0,_0,_0.048),_0_12.5px_10px_rgba(0,_0,_0,_0.06),_0_22.3px_17.9px_rgba(0,_0,_0,_0.072),_0_41.8px_33.4px_rgba(0,_0,_0,_0.086),_0_100px_80px_rgba(0,_0,_0,_0.10)] rounded-[32px]">
+        <div class="relative p-[1px] bg-gradient-to-br from-white via-[#E8E5DF] to-[#C5C5C5]/50 rounded-[32px]">
+            <div class="relative bg-[#FAFAFA] overflow-hidden flex flex-col rounded-[31px]"
+                 style="background-image: radial-gradient(circle at 50% -20%, #FFFFFF 0%, transparent 70%);">
+
+                <!-- Inner frame -->
+                <div class="absolute inset-6 md:inset-8 border border-[#E8E5DF] pointer-events-none z-50 rounded-[24px]">
+                    <div class="absolute -top-[1px] -left-[1px] w-6 h-6 border-t-2 border-l-2 border-[#DDDDDD] rounded-tl-[24px]"></div>
+                    <div class="absolute -top-[1px] -right-[1px] w-6 h-6 border-t-2 border-r-2 border-[#DDDDDD] rounded-tr-[24px]"></div>
+                    <div class="absolute -bottom-[1px] -left-[1px] w-6 h-6 border-b-2 border-l-2 border-[#DDDDDD] rounded-bl-[24px]"></div>
+                    <div class="absolute -bottom-[1px] -right-[1px] w-6 h-6 border-b-2 border-r-2 border-[#DDDDDD] rounded-br-[24px]"></div>
+                </div>
+
+                <!-- ============ HEADER ============ -->
+                <header class="px-6 py-5 md:px-12 md:py-6 flex items-center justify-between z-[60] relative bg-transparent">
+                    <a href="index.html" class="flex items-center shrink-0">
+                        <svg width="88" height="49" viewBox="0 0 88 49" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-8 w-auto">
+                            <path d="M3.95996 25.48H1.03992C0.465541 25.48 0 25.9456 0 26.52V29.44C0 30.0144 0.465541 30.48 1.03992 30.48H3.95996C4.53434 30.48 5 30.0144 5 29.44V26.52C5 25.9456 4.53434 25.48 3.95996 25.48Z" fill="#F25042"/>
+                            <path d="M11.8999 0H8.25989C7.87989 0 7.57996 0.299993 7.57996 0.679993V29.8C7.57996 30.18 7.87989 30.48 8.25989 30.48H11.8999C12.2799 30.48 12.58 30.18 12.58 29.8V0.679993C12.58 0.299993 12.2799 0 11.8999 0Z" fill="#F25042"/>
+                            <path d="M82.5 10.6H69.25C68.28 10.6 67.5 11.38 67.5 12.35V15.6H85.48L80.73 16.04L76.3199 18.4L71.9099 20.76L68.6499 22.49C67.9399 22.87 67.5 23.6 67.5 24.4V30.6H85.6799C86.6899 30.6 87.5 29.78 87.5 28.78V25.6H69.5399L74.2699 25.16L78.6799 22.8L83.09 20.44L86.22 18.78C87.01 18.36 87.5 17.54 87.5 16.65V10.6H82.5Z" fill="#F25042"/>
+                            <path d="M32.6499 16.46L31.37 19.23L29.2699 23.77L27.97 26.6L29.3999 30.01L26.24 23.78L24.1399 19.24L22.0399 14.7L20.2899 10.9C20.1699 10.65 19.9199 10.49 19.6399 10.49H15.7C15.18 10.49 14.8399 11.03 15.0499 11.5L15.3999 12.26L17.5 16.8L19.6 21.34L21.7 25.88L23.7999 30.42L23.83 30.49H26.1799L25.09 32.86L22.99 37.4L21.6799 40.3H26.22C26.81 40.3 27.35 39.96 27.59 39.42L28.3099 37.85L29.62 34.95L31.72 30.41L33.82 25.87L35.9199 21.33L38.0199 16.79L38.62 15.48H34.1899C33.5299 15.48 32.9399 15.86 32.6599 16.46H32.6499Z" fill="#F25042"/>
+                            <path d="M58 10.48H42C40.9 10.48 40 11.38 40 12.48V30.48H45V15.48H60V12.48C60 11.38 59.1 10.48 58 10.48Z" fill="#F25042"/>
+                            <path d="M63 15.48H60V30.48H65V17.48C65 16.38 64.1 15.48 63 15.48Z" fill="#F25042"/>
+                            <path d="M38.5999 44.86C37.9699 44.43 37.4699 43.82 37.1199 43.05C36.7699 42.28 36.5898 41.37 36.5898 40.34C36.5898 39.31 36.7699 38.41 37.1199 37.64C37.4699 36.87 37.9699 36.27 38.5999 35.84C39.2299 35.41 39.9598 35.2 40.7798 35.2C41.3798 35.2 41.9298 35.32 42.4398 35.55C42.9398 35.78 43.3699 36.11 43.7299 36.53C44.0899 36.95 44.3498 37.45 44.5098 38.02H44.5298V31.5H45.2698V45.35H44.5298V42.76H44.4799C44.3099 43.31 44.0498 43.79 43.6898 44.2C43.3298 44.61 42.9098 44.93 42.4098 45.16C41.9198 45.39 41.3698 45.51 40.7798 45.51C39.9498 45.51 39.2198 45.29 38.5898 44.86H38.5999ZM42.7998 44.27C43.3398 43.89 43.7698 43.37 44.0798 42.69C44.3898 42.02 44.5398 41.24 44.5398 40.36C44.5398 39.47 44.3798 38.69 44.0798 38.01C43.7698 37.34 43.3398 36.81 42.7998 36.43C42.2598 36.05 41.6298 35.86 40.9298 35.86C40.2298 35.86 39.5998 36.05 39.0598 36.42C38.5198 36.79 38.0998 37.31 37.8098 37.98C37.5198 38.65 37.3599 39.43 37.3599 40.33C37.3599 41.24 37.5098 42.02 37.8098 42.7C38.1098 43.38 38.5198 43.9 39.0598 44.27C39.5998 44.64 40.2198 44.83 40.9298 44.83C41.6398 44.83 42.2698 44.64 42.8098 44.26L42.7998 44.27Z" fill="#3D3D3D"/>
+                            <path d="M49.1798 44.89C48.5098 44.48 47.9998 43.89 47.6298 43.11C47.2598 42.34 47.0798 41.42 47.0798 40.36C47.0798 39.29 47.2598 38.37 47.6298 37.6C47.9898 36.83 48.4998 36.23 49.1598 35.82C49.8098 35.4 50.5698 35.2 51.4298 35.2C52.2898 35.2 53.0498 35.4 53.6998 35.81C54.3498 36.22 54.8498 36.79 55.2098 37.52C55.5698 38.25 55.7499 39.12 55.7499 40.12V40.47H47.4598V39.85H55.4098L55.0298 40.36V40.11C55.0298 39.23 54.8798 38.48 54.5698 37.84C54.2698 37.21 53.8398 36.72 53.2998 36.38C52.7598 36.04 52.1398 35.87 51.4298 35.87C50.7198 35.87 50.0998 36.04 49.5598 36.39C49.0198 36.74 48.5998 37.22 48.2898 37.86C47.9798 38.49 47.8298 39.25 47.8298 40.12V40.37C47.8298 41.33 47.9898 42.14 48.2998 42.81C48.6098 43.48 49.0499 43.98 49.6099 44.33C50.1699 44.68 50.8198 44.85 51.5598 44.85C52.1398 44.85 52.6599 44.76 53.1099 44.58C53.5599 44.4 53.9299 44.14 54.2299 43.79C54.5299 43.45 54.7399 43.04 54.8699 42.58L54.8898 42.5H55.6398L55.6199 42.59C55.5199 43.04 55.3499 43.44 55.1199 43.8C54.8899 44.16 54.5899 44.47 54.2399 44.73C53.8899 44.99 53.4898 45.18 53.0298 45.32C52.5698 45.46 52.0898 45.53 51.5598 45.53C50.6598 45.53 49.8698 45.32 49.2098 44.91L49.1798 44.89Z" fill="#3D3D3D"/>
+                            <path d="M58.8198 45.13C58.2698 44.88 57.8299 44.53 57.4899 44.08C57.1499 43.64 56.9498 43.12 56.8898 42.55V42.46H57.6199V42.55C57.7299 43.23 58.0499 43.78 58.6099 44.22C59.1699 44.65 59.8698 44.87 60.7098 44.87C61.2898 44.87 61.7898 44.78 62.2198 44.61C62.6498 44.43 62.9899 44.19 63.2299 43.87C63.4699 43.55 63.5999 43.19 63.5999 42.78C63.5999 42.24 63.4298 41.82 63.0898 41.52C62.7498 41.22 62.1799 40.97 61.3699 40.79L59.9698 40.46C59.3398 40.31 58.8198 40.12 58.4098 39.89C57.9998 39.66 57.6899 39.39 57.4999 39.07C57.3099 38.75 57.2098 38.37 57.2098 37.94C57.2098 37.4 57.3598 36.93 57.6498 36.52C57.9398 36.11 58.3399 35.8 58.8499 35.56C59.3599 35.33 59.9399 35.21 60.5999 35.21C61.2799 35.21 61.8798 35.33 62.3898 35.58C62.8998 35.83 63.3099 36.17 63.6199 36.61C63.9299 37.05 64.1198 37.57 64.1798 38.17V38.26H63.4698V38.19C63.3598 37.49 63.0598 36.92 62.5598 36.5C62.0598 36.08 61.3998 35.86 60.5898 35.86C60.0798 35.86 59.6198 35.95 59.2198 36.12C58.8198 36.3 58.5098 36.54 58.2798 36.85C58.0598 37.16 57.9398 37.51 57.9398 37.9C57.9398 38.23 58.0198 38.51 58.1698 38.74C58.3198 38.98 58.5598 39.18 58.8898 39.35C59.2198 39.52 59.6498 39.67 60.1798 39.8L61.5798 40.13C62.5598 40.36 63.2598 40.68 63.6898 41.09C64.1198 41.5 64.3298 42.05 64.3298 42.74C64.3298 43.29 64.1699 43.78 63.8599 44.19C63.5499 44.6 63.1198 44.94 62.5798 45.17C62.0398 45.41 61.4098 45.53 60.6998 45.53C59.9898 45.53 59.3498 45.4 58.7998 45.15L58.8198 45.13Z" fill="#3D3D3D"/>
+                            <path d="M66.0598 33.24C65.9398 33.13 65.8898 32.99 65.8898 32.84C65.8898 32.69 65.9498 32.55 66.0598 32.44C66.1798 32.33 66.3098 32.28 66.4598 32.28C66.6098 32.28 66.7599 32.33 66.8699 32.44C66.9799 32.55 67.0398 32.68 67.0398 32.84C67.0398 33 66.9799 33.13 66.8699 33.24C66.7599 33.35 66.6198 33.41 66.4598 33.41C66.2998 33.41 66.1698 33.35 66.0598 33.24ZM66.0898 35.36H66.8298V45.34H66.0898V35.36Z" fill="#3D3D3D"/>
+                            <path d="M71.2399 48.54C70.6999 48.32 70.2498 48.03 69.9098 47.67C69.5698 47.3 69.3298 46.91 69.1998 46.47L69.1798 46.4H69.9398L69.9698 46.48C70.1498 46.95 70.5098 47.35 71.0598 47.69C71.6098 48.03 72.3198 48.2 73.1898 48.2C74.2498 48.2 75.0798 47.92 75.6798 47.36C76.2798 46.8 76.5798 46.04 76.5798 45.08V42.69H76.5598C76.4098 43.22 76.1598 43.69 75.8198 44.11C75.4798 44.53 75.0498 44.87 74.5398 45.11C74.0398 45.36 73.4799 45.48 72.8599 45.48C72.0299 45.48 71.2998 45.27 70.6598 44.84C70.0298 44.41 69.5298 43.82 69.1798 43.05C68.8198 42.28 68.6498 41.38 68.6498 40.35V40.33C68.6498 39.31 68.8298 38.42 69.1898 37.65C69.5498 36.88 70.0498 36.28 70.6798 35.85C71.3098 35.42 72.0499 35.21 72.8699 35.21C73.4799 35.21 74.0398 35.33 74.5398 35.59C75.0398 35.84 75.4598 36.18 75.8098 36.61C76.1598 37.04 76.4098 37.52 76.5598 38.06H76.5798V35.38H77.3198V45.14C77.3198 45.9 77.1498 46.56 76.8198 47.12C76.4898 47.68 76.0098 48.11 75.3898 48.42C74.7698 48.73 74.0398 48.88 73.1798 48.88C72.4398 48.88 71.7899 48.77 71.2499 48.55L71.2399 48.54ZM74.8298 44.24C75.3698 43.86 75.7999 43.34 76.1099 42.67C76.4199 42 76.5698 41.22 76.5698 40.33C76.5698 39.44 76.4199 38.66 76.1099 37.99C75.7999 37.32 75.3798 36.8 74.8298 36.42C74.2898 36.05 73.6598 35.86 72.9498 35.86C72.2398 35.86 71.6198 36.05 71.0898 36.42C70.5498 36.8 70.1298 37.31 69.8298 37.98C69.5298 38.65 69.3798 39.42 69.3798 40.31V40.33C69.3798 41.22 69.5298 42 69.8298 42.67C70.1298 43.34 70.5398 43.86 71.0798 44.23C71.6198 44.6 72.2398 44.79 72.9498 44.79C73.6598 44.79 74.2898 44.6 74.8298 44.22V44.24Z" fill="#3D3D3D"/>
+                            <path d="M79.5098 35.36H80.2499V37.43H80.2798C80.5098 36.79 80.9198 36.26 81.5198 35.84C82.1198 35.42 82.8498 35.21 83.7198 35.21C84.8398 35.21 85.7199 35.55 86.3599 36.22C86.9999 36.9 87.3198 37.84 87.3198 39.07V45.35H86.5798V39.16C86.5798 38.09 86.3098 37.28 85.7698 36.72C85.2298 36.16 84.4898 35.89 83.5298 35.89C82.8698 35.89 82.2898 36.04 81.7998 36.33C81.2998 36.62 80.9198 37.03 80.6398 37.56C80.3598 38.09 80.2299 38.7 80.2299 39.39V45.35H79.4899V35.37L79.5098 35.36Z" fill="#3D3D3D"/>
+                        </svg>
+                    </a>
+                    <a href="index.html" class="hidden md:flex items-center gap-2 text-sm font-medium text-[#3D3D3D] hover:text-[#171717] transition-colors">
+                        <iconify-icon icon="solar:arrow-left-linear"></iconify-icon> Voltar ao portfólio
+                    </a>
+                    <a href="index.html#contato" class="bg-[#F25042] hover:bg-[#D93C2E] transition-colors text-white text-sm font-medium px-5 py-3 rounded-full whitespace-nowrap shrink-0">Agende já sua conversa</a>
+                    <div class="absolute bottom-0 left-0 right-0 h-[1px] gradient-divider"></div>
+                </header>
+
+                <!-- ============ HERO ============ -->
+                <section class="px-6 md:px-12 pt-16 pb-12 md:pt-24 md:pb-16 relative overflow-hidden">
+                    <div class="absolute top-1/3 right-[8%] w-96 h-96 bg-[#7835F8]/10 rounded-full blur-3xl pointer-events-none hidden lg:block"></div>
+
+                    <a href="index.html#trabalhos" class="inline-flex items-center gap-2 font-anek text-xs font-medium text-[#7835F8] border border-[#7835F8]/30 rounded-full px-3.5 py-1.5 mb-8 hover:bg-[#7835F8]/5 transition-colors">
+                        <iconify-icon icon="solar:arrow-left-linear"></iconify-icon> Voltar aos projetos
+                    </a>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12 relative z-10">
+                        <div class="md:col-span-8">
+                            <div class="flex items-center gap-3 mb-6">
+                                <span class="font-anek text-xs uppercase tracking-widest font-medium text-[#7835F8]">Case · 2025</span>
+                                <span class="w-1 h-1 rounded-full bg-[#C5C5C5]"></span>
+                                <span class="font-anek text-xs uppercase tracking-widest font-medium text-[#707070]">SaaS · Low-code</span>
+                            </div>
+                            <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold tracking-[-0.04em] text-[#171717] leading-[0.95] mb-6">
+                                PAS. <span class="font-serif-italic font-normal text-[#7835F8]">Transformamos</span> ideias em soluções.
+                            </h1>
+                            <p class="text-base md:text-lg text-[#3D3D3D] leading-relaxed max-w-2xl" style="font-size: 16px">
+                                Brand strategy e identidade visual para uma plataforma SaaS de baixo código que compete com OutSystems, Mendix e Microsoft Power Platform. Construímos a marca de dentro para fora: da essência ao manifesto, do logo ao design system.
+                            </p>
+                        </div>
+                        <div class="md:col-span-4 flex flex-col gap-4">
+                            <div class="p-4 rounded-[16px] bg-white border border-[#E8E5DF]">
+                                <div class="font-anek text-[10px] uppercase tracking-widest text-[#838383] font-medium mb-2">Cliente</div>
+                                <div class="text-sm font-semibold text-[#171717]">PAS · Plataforma para Arquitetura de Soluções Digitais</div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-4 rounded-[16px] bg-white border border-[#E8E5DF]">
+                                    <div class="font-anek text-[10px] uppercase tracking-widest text-[#838383] font-medium mb-2">Setor</div>
+                                    <div class="text-sm font-semibold text-[#171717]">SaaS B2B</div>
+                                </div>
+                                <div class="p-4 rounded-[16px] bg-white border border-[#E8E5DF]">
+                                    <div class="font-anek text-[10px] uppercase tracking-widest text-[#838383] font-medium mb-2">Entrega</div>
+                                    <div class="text-sm font-semibold text-[#171717]">Brand book · 56 pgs</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Services pill row -->
+                    <div class="flex flex-wrap gap-2 relative z-10">
+                        <span class="font-anek text-xs text-[#3D3D3D] bg-white border border-[#E0E0E0] rounded-full px-4 py-1.5">Brand Strategy</span>
+                        <span class="font-anek text-xs text-[#3D3D3D] bg-white border border-[#E0E0E0] rounded-full px-4 py-1.5">Naming & Verbal</span>
+                        <span class="font-anek text-xs text-[#3D3D3D] bg-white border border-[#E0E0E0] rounded-full px-4 py-1.5">Identidade Visual</span>
+                        <span class="font-anek text-xs text-[#3D3D3D] bg-white border border-[#E0E0E0] rounded-full px-4 py-1.5">Logo Design</span>
+                        <span class="font-anek text-xs text-[#3D3D3D] bg-white border border-[#E0E0E0] rounded-full px-4 py-1.5">Design System</span>
+                        <span class="font-anek text-xs text-[#3D3D3D] bg-white border border-[#E0E0E0] rounded-full px-4 py-1.5">Manifesto</span>
+                        <span class="font-anek text-xs text-[#3D3D3D] bg-white border border-[#E0E0E0] rounded-full px-4 py-1.5">Brand Book</span>
+                    </div>
+                </section>
+
+                <!-- ============ HERO VISUAL ============ -->
+                <section class="px-6 md:px-12 pb-16 md:pb-24 relative">
+                    <div class="relative aspect-[16/9] rounded-[24px] bg-[#03040C] overflow-hidden flex items-center justify-center grain">
+                        <!-- Modular network background -->
+                        <svg viewBox="0 0 800 450" class="absolute inset-0 w-full h-full opacity-40">
+                            <g stroke="#7835F8" stroke-width="1" fill="none" opacity="0.3">
+                                <line x1="100" y1="100" x2="700" y2="100"/>
+                                <line x1="100" y1="225" x2="700" y2="225"/>
+                                <line x1="100" y1="350" x2="700" y2="350"/>
+                                <line x1="100" y1="100" x2="100" y2="350"/>
+                                <line x1="250" y1="100" x2="250" y2="350"/>
+                                <line x1="400" y1="100" x2="400" y2="350"/>
+                                <line x1="550" y1="100" x2="550" y2="350"/>
+                                <line x1="700" y1="100" x2="700" y2="350"/>
+                            </g>
+                            <g fill="#7835F8">
+                                <rect x="78" y="78" width="44" height="44" rx="10"/>
+                                <rect x="378" y="78" width="44" height="44" rx="10"/>
+                                <rect x="528" y="78" width="44" height="44" rx="10" opacity="0.5"/>
+                                <rect x="228" y="203" width="44" height="44" rx="10" opacity="0.5"/>
+                                <rect x="528" y="203" width="44" height="44" rx="10"/>
+                                <rect x="78" y="328" width="44" height="44" rx="10"/>
+                                <rect x="378" y="328" width="44" height="44" rx="10" opacity="0.5"/>
+                                <rect x="678" y="328" width="44" height="44" rx="10"/>
+                            </g>
+                            <rect x="228" y="78" width="44" height="44" rx="10" fill="#ABFC43"/>
+                            <rect x="678" y="78" width="44" height="44" rx="10" fill="#03040C" stroke="#7835F8" stroke-width="2"/>
+                            <rect x="78" y="203" width="44" height="44" rx="10" fill="#03040C" stroke="#7835F8" stroke-width="2"/>
+                            <rect x="378" y="203" width="44" height="44" rx="10" fill="#FE304C"/>
+                            <rect x="678" y="203" width="44" height="44" rx="10" fill="#ABFC43"/>
+                            <rect x="228" y="328" width="44" height="44" rx="10" fill="#FE304C"/>
+                            <rect x="528" y="328" width="44" height="44" rx="10" fill="#03040C" stroke="#7835F8" stroke-width="2"/>
+                        </svg>
+                        <!-- Big logo -->
+                        <div class="relative z-10 text-center px-6">
+                            <div class="font-['Inter',sans-serif] text-white text-[120px] md:text-[200px] font-extrabold tracking-[-0.06em] leading-none">PAS</div>
+                            <div class="font-['Inter',sans-serif] text-white/70 text-xs md:text-sm font-medium tracking-[0.4em] uppercase mt-4">— plataforma · arquitetura · soluções —</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ CONTEXT ============ -->
+                <section class="px-6 md:px-12 py-16 md:py-24 relative bg-[#F5F5F5]">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 relative z-10">
+                        <div class="md:col-span-3">
+                            <span class="font-anek text-xs uppercase tracking-widest font-medium text-[#7835F8]">01 · O contexto</span>
+                        </div>
+                        <div class="md:col-span-9">
+                            <h2 class="text-3xl md:text-4xl tracking-[-0.03em] text-[#171717] font-bold mb-8 leading-tight">
+                                Uma plataforma técnica que precisava ser <span class="font-serif-italic font-normal text-[#7835F8]">explicável</span> para gente.
+                            </h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+                                <div>
+                                    <div class="font-anek text-[11px] uppercase tracking-widest text-[#FE304C] font-medium mb-3">O desafio</div>
+                                    <p class="text-[#3D3D3D] leading-relaxed" style="font-size: 14px">
+                                        A PAS nasce em um mercado dominado por gigantes (OutSystems, Mendix, Power Platform) e por uma narrativa técnica que afasta gestores, investidores e desenvolvedores novos. A marca precisava traduzir governança, baixo código e arquitetura modular em algo que o time, o cliente e o mercado entendessem na primeira leitura.
+                                    </p>
+                                </div>
+                                <div>
+                                    <div class="font-anek text-[11px] uppercase tracking-widest text-[#7835F8] font-medium mb-3">A abordagem</div>
+                                    <p class="text-[#3D3D3D] leading-relaxed" style="font-size: 14px">
+                                        Construímos a marca de dentro para fora: começamos pela Brand Onion — essência, propósito, promessa, personalidade — antes de qualquer pixel. Cada decisão visual responde a uma decisão estratégica anterior. Nada é estética por estética.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Stats -->
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <div class="bg-white rounded-[16px] border border-[#E8E5DF] p-5">
+                                    <div class="text-3xl font-bold text-[#7835F8] tracking-tight">56</div>
+                                    <div class="font-anek text-[11px] uppercase tracking-widest text-[#707070] mt-1">Páginas no brand book</div>
+                                </div>
+                                <div class="bg-white rounded-[16px] border border-[#E8E5DF] p-5">
+                                    <div class="text-3xl font-bold text-[#7835F8] tracking-tight">5</div>
+                                    <div class="font-anek text-[11px] uppercase tracking-widest text-[#707070] mt-1">Pilares de marca</div>
+                                </div>
+                                <div class="bg-white rounded-[16px] border border-[#E8E5DF] p-5">
+                                    <div class="text-3xl font-bold text-[#7835F8] tracking-tight">3</div>
+                                    <div class="font-anek text-[11px] uppercase tracking-widest text-[#707070] mt-1">Arquétipos combinados</div>
+                                </div>
+                                <div class="bg-white rounded-[16px] border border-[#E8E5DF] p-5">
+                                    <div class="text-3xl font-bold text-[#7835F8] tracking-tight">12</div>
+                                    <div class="font-anek text-[11px] uppercase tracking-widest text-[#707070] mt-1">Semanas de processo</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ STRATEGY ============ -->
+                <section class="px-6 md:px-12 py-16 md:py-24 relative">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-14 relative z-10">
+                        <div class="md:col-span-3">
+                            <span class="font-anek text-xs uppercase tracking-widest font-medium text-[#7835F8]">02 · Estratégia</span>
+                        </div>
+                        <div class="md:col-span-9">
+                            <h2 class="text-3xl md:text-4xl tracking-[-0.03em] text-[#171717] font-bold leading-tight">
+                                A <span class="font-serif-italic font-normal text-[#7835F8]">essência</span> que orientou tudo.
+                            </h2>
+                        </div>
+                    </div>
+
+                    <!-- Strategic foundation cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 relative z-10">
+                        <div class="p-[1px] bg-gradient-to-br from-white via-[#E8E5DF] to-transparent rounded-[24px]">
+                            <div class="bg-white rounded-[23px] p-7 h-full">
+                                <div class="font-anek text-[11px] uppercase tracking-widest text-[#7835F8] font-medium mb-3">Essência</div>
+                                <div class="font-serif-italic text-2xl text-[#171717] leading-tight mb-4">"Transformamos ideias em soluções digitais."</div>
+                                <p class="text-sm text-[#707070] leading-relaxed" style="font-size: 13px">A ideia central que guia decisões, produto e comunicação. Não vende a plataforma — vende o salto entre imaginar e entregar.</p>
+                            </div>
+                        </div>
+                        <div class="p-[1px] bg-gradient-to-br from-white via-[#E8E5DF] to-transparent rounded-[24px]">
+                            <div class="bg-white rounded-[23px] p-7 h-full">
+                                <div class="font-anek text-[11px] uppercase tracking-widest text-[#7835F8] font-medium mb-3">Propósito</div>
+                                <div class="text-2xl text-[#171717] leading-tight mb-4 font-semibold tracking-tight">Empoderar profissionais a transformar ideias em soluções.</div>
+                                <p class="text-sm text-[#707070] leading-relaxed" style="font-size: 13px">Quebrar barreiras entre ideia e execução, dando às pessoas certas as ferramentas e a autonomia para materializar inovações.</p>
+                            </div>
+                        </div>
+                        <div class="p-[1px] bg-gradient-to-br from-white via-[#E8E5DF] to-transparent rounded-[24px]">
+                            <div class="bg-white rounded-[23px] p-7 h-full">
+                                <div class="font-anek text-[11px] uppercase tracking-widest text-[#7835F8] font-medium mb-3">Promessa</div>
+                                <div class="text-2xl text-[#171717] leading-tight mb-4 font-semibold tracking-tight">Soluções simples, flexíveis e confiáveis.</div>
+                                <p class="text-sm text-[#707070] leading-relaxed" style="font-size: 13px">Acelerar o desenvolvimento de soluções digitais reduzindo tempo, custos e fricção técnica — sem sacrificar governança.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pilares -->
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-3 relative z-10">
+                        <div class="bg-[#03040C] text-white rounded-[20px] p-6 relative overflow-hidden">
+                            <div class="font-anek text-[10px] uppercase tracking-widest text-[#7835F8]/80 font-medium mb-3">Pilar 01</div>
+                            <h4 class="text-lg font-bold tracking-tight mb-2">Velocidade Inteligente</h4>
+                            <p class="text-xs text-white/60 leading-relaxed">Chegar mais rápido no lugar certo, com a solução certa.</p>
+                        </div>
+                        <div class="bg-[#03040C] text-white rounded-[20px] p-6 relative overflow-hidden">
+                            <div class="font-anek text-[10px] uppercase tracking-widest text-[#7835F8]/80 font-medium mb-3">Pilar 02</div>
+                            <h4 class="text-lg font-bold tracking-tight mb-2">Governança Técnica</h4>
+                            <p class="text-xs text-white/60 leading-relaxed">Liberdade com responsabilidade. Estruturas que empoderam.</p>
+                        </div>
+                        <div class="bg-[#03040C] text-white rounded-[20px] p-6 relative overflow-hidden">
+                            <div class="font-anek text-[10px] uppercase tracking-widest text-[#7835F8]/80 font-medium mb-3">Pilar 03</div>
+                            <h4 class="text-lg font-bold tracking-tight mb-2">Simplicidade Poderosa</h4>
+                            <p class="text-xs text-white/60 leading-relaxed">Complexidade resolvida por trás, simplicidade na frente.</p>
+                        </div>
+                        <div class="bg-[#03040C] text-white rounded-[20px] p-6 relative overflow-hidden">
+                            <div class="font-anek text-[10px] uppercase tracking-widest text-[#7835F8]/80 font-medium mb-3">Pilar 04</div>
+                            <h4 class="text-lg font-bold tracking-tight mb-2">Autonomia Real</h4>
+                            <p class="text-xs text-white/60 leading-relaxed">Profissionais independentes criam soluções extraordinárias.</p>
+                        </div>
+                        <div class="bg-[#03040C] text-white rounded-[20px] p-6 relative overflow-hidden">
+                            <div class="font-anek text-[10px] uppercase tracking-widest text-[#7835F8]/80 font-medium mb-3">Pilar 05</div>
+                            <h4 class="text-lg font-bold tracking-tight mb-2">Colaboração Inteligente</h4>
+                            <p class="text-xs text-white/60 leading-relaxed">Trabalhamos junto, aprendemos junto, evoluímos junto.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ MANIFESTO ============ -->
+                <section class="px-6 md:px-12 py-16 md:py-24 relative bg-[#03040C] text-white grain overflow-hidden">
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#7835F8]/20 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 relative z-10">
+                        <div class="md:col-span-3">
+                            <span class="font-anek text-xs uppercase tracking-widest font-medium text-[#ABFC43]">03 · Manifesto</span>
+                        </div>
+                        <div class="md:col-span-9">
+                            <p class="font-source text-2xl md:text-3xl leading-relaxed font-normal italic mb-6 text-white/95">
+                                "Em um mundo onde boas ideias muitas vezes morrem antes de nascer, onde sistemas são complexos e a inovação é paralisada pelo medo de errar, a PAS nasceu para transformar."
+                            </p>
+                            <p class="text-base text-white/70 leading-relaxed mb-4" style="font-size: 15px">
+                                Transformamos visões em soluções digitais, complexidade em simplicidade, isolamento em colaboração, e planos em entregas reais.
+                            </p>
+                            <p class="text-base text-white/70 leading-relaxed mb-4" style="font-size: 15px">
+                                Somos uma plataforma para arquitetura de soluções digitais, feita para profissionais que não aceitam limites entre ideia e execução.
+                            </p>
+                            <p class="text-base text-white/70 leading-relaxed" style="font-size: 15px">
+                                Para a marca PAS, cada entrega é uma ponte entre o possível e o realizável. Cada arquiteto é um realizador. E cada solução é um passo concreto para o futuro que queremos construir — <span class="text-[#ABFC43]">juntos.</span>
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ LOGO ============ -->
+                <section class="px-6 md:px-12 py-16 md:py-24 relative">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-14 relative z-10">
+                        <div class="md:col-span-3">
+                            <span class="font-anek text-xs uppercase tracking-widest font-medium text-[#7835F8]">04 · Logo</span>
+                        </div>
+                        <div class="md:col-span-9">
+                            <h2 class="text-3xl md:text-4xl tracking-[-0.03em] text-[#171717] font-bold leading-tight mb-4">
+                                <span class="font-serif-italic font-normal text-[#7835F8]">Rede modular</span> em movimento.
+                            </h2>
+                            <p class="text-base text-[#3D3D3D] leading-relaxed max-w-3xl" style="font-size: 15px">
+                                Blocos arredondados interconectados que formam uma malha visual. Cada bloco é uma solução; o espaço entre eles é a interoperabilidade; o ritmo é a clareza. A tipografia robusta equilibra modernidade e confiabilidade.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Logo showcase -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div class="aspect-[4/3] rounded-[24px] bg-white border border-[#E8E5DF] flex flex-col items-center justify-center relative overflow-hidden">
+                            <div class="absolute top-5 left-5 font-anek text-[10px] uppercase tracking-widest text-[#838383]">Logo · Versão principal</div>
+                            <div class="flex flex-col items-center gap-6">
+                                <svg width="120" height="120" viewBox="0 0 96 96" fill="none">
+                                    <rect x="4" y="4" width="24" height="24" rx="6" fill="#7835F8"/>
+                                    <rect x="36" y="4" width="24" height="24" rx="6" fill="#03040C"/>
+                                    <rect x="68" y="4" width="24" height="24" rx="6" fill="#7835F8" opacity="0.3"/>
+                                    <rect x="4" y="36" width="24" height="24" rx="6" fill="#03040C"/>
+                                    <rect x="36" y="36" width="24" height="24" rx="6" fill="#ABFC43"/>
+                                    <rect x="68" y="36" width="24" height="24" rx="6" fill="#03040C"/>
+                                    <rect x="4" y="68" width="24" height="24" rx="6" fill="#7835F8" opacity="0.3"/>
+                                    <rect x="36" y="68" width="24" height="24" rx="6" fill="#7835F8"/>
+                                    <rect x="68" y="68" width="24" height="24" rx="6" fill="#FE304C"/>
+                                </svg>
+                                <div class="font-['Inter',sans-serif] text-7xl font-extrabold tracking-[-0.06em] text-[#03040C] leading-none">PAS</div>
+                            </div>
+                        </div>
+                        <div class="aspect-[4/3] rounded-[24px] bg-[#03040C] flex flex-col items-center justify-center relative overflow-hidden">
+                            <div class="absolute top-5 left-5 font-anek text-[10px] uppercase tracking-widest text-white/60">Logo · Versão negativa</div>
+                            <div class="flex flex-col items-center gap-6">
+                                <svg width="120" height="120" viewBox="0 0 96 96" fill="none">
+                                    <rect x="4" y="4" width="24" height="24" rx="6" fill="#7835F8"/>
+                                    <rect x="36" y="4" width="24" height="24" rx="6" fill="white"/>
+                                    <rect x="68" y="4" width="24" height="24" rx="6" fill="#7835F8" opacity="0.3"/>
+                                    <rect x="4" y="36" width="24" height="24" rx="6" fill="white"/>
+                                    <rect x="36" y="36" width="24" height="24" rx="6" fill="#ABFC43"/>
+                                    <rect x="68" y="36" width="24" height="24" rx="6" fill="white"/>
+                                    <rect x="4" y="68" width="24" height="24" rx="6" fill="#7835F8" opacity="0.3"/>
+                                    <rect x="36" y="68" width="24" height="24" rx="6" fill="#7835F8"/>
+                                    <rect x="68" y="68" width="24" height="24" rx="6" fill="#FE304C"/>
+                                </svg>
+                                <div class="font-['Inter',sans-serif] text-7xl font-extrabold tracking-[-0.06em] text-white leading-none">PAS</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Symbol construction -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="rounded-[24px] bg-white border border-[#E8E5DF] p-8 relative overflow-hidden">
+                            <div class="font-anek text-[10px] uppercase tracking-widest text-[#838383] mb-6">Símbolo isolado</div>
+                            <div class="flex items-center justify-center py-6">
+                                <svg width="140" height="140" viewBox="0 0 96 96" fill="none">
+                                    <rect x="4" y="4" width="24" height="24" rx="6" fill="#7835F8"/>
+                                    <rect x="36" y="4" width="24" height="24" rx="6" fill="#03040C"/>
+                                    <rect x="68" y="4" width="24" height="24" rx="6" fill="#7835F8" opacity="0.3"/>
+                                    <rect x="4" y="36" width="24" height="24" rx="6" fill="#03040C"/>
+                                    <rect x="36" y="36" width="24" height="24" rx="6" fill="#ABFC43"/>
+                                    <rect x="68" y="36" width="24" height="24" rx="6" fill="#03040C"/>
+                                    <rect x="4" y="68" width="24" height="24" rx="6" fill="#7835F8" opacity="0.3"/>
+                                    <rect x="36" y="68" width="24" height="24" rx="6" fill="#7835F8"/>
+                                    <rect x="68" y="68" width="24" height="24" rx="6" fill="#FE304C"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="rounded-[24px] bg-[#F5F5F5] border border-[#E8E5DF] p-8 relative overflow-hidden">
+                            <div class="font-anek text-[10px] uppercase tracking-widest text-[#838383] mb-6">Construção · Grid 3×3</div>
+                            <div class="flex items-center justify-center py-6">
+                                <svg width="140" height="140" viewBox="0 0 96 96" fill="none">
+                                    <g stroke="#C5C5C5" stroke-width="0.5" stroke-dasharray="2,2">
+                                        <line x1="0" y1="32" x2="96" y2="32"/>
+                                        <line x1="0" y1="64" x2="96" y2="64"/>
+                                        <line x1="32" y1="0" x2="32" y2="96"/>
+                                        <line x1="64" y1="0" x2="64" y2="96"/>
+                                    </g>
+                                    <rect x="4" y="4" width="24" height="24" rx="6" fill="#7835F8" fill-opacity="0.3" stroke="#7835F8" stroke-width="1"/>
+                                    <rect x="36" y="4" width="24" height="24" rx="6" fill="#03040C" fill-opacity="0.3" stroke="#03040C" stroke-width="1"/>
+                                    <rect x="68" y="4" width="24" height="24" rx="6" fill="#7835F8" fill-opacity="0.15" stroke="#7835F8" stroke-width="1"/>
+                                    <rect x="4" y="36" width="24" height="24" rx="6" fill="#03040C" fill-opacity="0.3" stroke="#03040C" stroke-width="1"/>
+                                    <rect x="36" y="36" width="24" height="24" rx="6" fill="#ABFC43" fill-opacity="0.4" stroke="#ABFC43" stroke-width="1"/>
+                                    <rect x="68" y="36" width="24" height="24" rx="6" fill="#03040C" fill-opacity="0.3" stroke="#03040C" stroke-width="1"/>
+                                    <rect x="4" y="68" width="24" height="24" rx="6" fill="#7835F8" fill-opacity="0.15" stroke="#7835F8" stroke-width="1"/>
+                                    <rect x="36" y="68" width="24" height="24" rx="6" fill="#7835F8" fill-opacity="0.3" stroke="#7835F8" stroke-width="1"/>
+                                    <rect x="68" y="68" width="24" height="24" rx="6" fill="#FE304C" fill-opacity="0.4" stroke="#FE304C" stroke-width="1"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="rounded-[24px] bg-[#03040C] p-8 relative overflow-hidden">
+                            <div class="font-anek text-[10px] uppercase tracking-widest text-white/60 mb-6">Área de segurança</div>
+                            <div class="flex items-center justify-center py-6">
+                                <svg width="180" height="180" viewBox="0 0 144 144" fill="none">
+                                    <rect x="24" y="24" width="96" height="96" stroke="#7835F8" stroke-width="0.5" stroke-dasharray="3,3" fill="none"/>
+                                    <g transform="translate(48 48)">
+                                        <rect x="0" y="0" width="12" height="12" rx="3" fill="#7835F8"/>
+                                        <rect x="18" y="0" width="12" height="12" rx="3" fill="white"/>
+                                        <rect x="36" y="0" width="12" height="12" rx="3" fill="#7835F8" opacity="0.5"/>
+                                        <rect x="0" y="18" width="12" height="12" rx="3" fill="white"/>
+                                        <rect x="18" y="18" width="12" height="12" rx="3" fill="#ABFC43"/>
+                                        <rect x="36" y="18" width="12" height="12" rx="3" fill="white"/>
+                                        <rect x="0" y="36" width="12" height="12" rx="3" fill="#7835F8" opacity="0.5"/>
+                                        <rect x="18" y="36" width="12" height="12" rx="3" fill="#7835F8"/>
+                                        <rect x="36" y="36" width="12" height="12" rx="3" fill="#FE304C"/>
+                                    </g>
+                                    <text x="22" y="14" fill="#7835F8" font-size="8" font-family="Anek Bangla">X</text>
+                                    <text x="122" y="14" fill="#7835F8" font-size="8" font-family="Anek Bangla">X</text>
+                                    <text x="22" y="138" fill="#7835F8" font-size="8" font-family="Anek Bangla">X</text>
+                                    <text x="122" y="138" fill="#7835F8" font-size="8" font-family="Anek Bangla">X</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ COLOR PALETTE ============ -->
+                <section class="px-6 md:px-12 py-16 md:py-24 relative bg-[#F5F5F5]">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-14 relative z-10">
+                        <div class="md:col-span-3">
+                            <span class="font-anek text-xs uppercase tracking-widest font-medium text-[#7835F8]">05 · Paleta</span>
+                        </div>
+                        <div class="md:col-span-9">
+                            <h2 class="text-3xl md:text-4xl tracking-[-0.03em] text-[#171717] font-bold leading-tight mb-4">
+                                Cinco cores. <span class="font-serif-italic font-normal text-[#7835F8]">Cada uma</span> com uma função.
+                            </h2>
+                            <p class="text-base text-[#3D3D3D] leading-relaxed max-w-3xl" style="font-size: 15px">
+                                Purple e Midnight ancoram a marca. Lime e Coral entram como energia em pontos de ação e diferenciação. White respira tudo. Nada decorativo — toda cor tem hierarquia, contexto e regra de uso.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Primary palette -->
+                    <div class="mb-10 relative z-10">
+                        <div class="font-anek text-[11px] uppercase tracking-widest text-[#838383] font-medium mb-4">Cores primárias</div>
+                        <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                            <div class="rounded-[20px] bg-[#7835F8] text-white aspect-[4/5] p-5 flex flex-col justify-between relative overflow-hidden">
+                                <div>
+                                    <div class="font-anek text-[10px] uppercase tracking-widest text-white/70">Primary · 02</div>
+                                    <div class="text-2xl font-bold mt-1 tracking-tight">Purple</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-medium opacity-90">#7835F8</div>
+                                    <div class="text-[10px] opacity-60 mt-1">R120 G53 B248</div>
+                                </div>
+                            </div>
+                            <div class="rounded-[20px] bg-[#03040C] text-white aspect-[4/5] p-5 flex flex-col justify-between relative overflow-hidden">
+                                <div>
+                                    <div class="font-anek text-[10px] uppercase tracking-widest text-white/70">Primary · 03</div>
+                                    <div class="text-2xl font-bold mt-1 tracking-tight">Midnight</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-medium opacity-90">#03040C</div>
+                                    <div class="text-[10px] opacity-60 mt-1">R3 G4 B12</div>
+                                </div>
+                            </div>
+                            <div class="rounded-[20px] bg-[#ABFC43] text-[#03040C] aspect-[4/5] p-5 flex flex-col justify-between relative overflow-hidden">
+                                <div>
+                                    <div class="font-anek text-[10px] uppercase tracking-widest opacity-70">Primary · 04</div>
+                                    <div class="text-2xl font-bold mt-1 tracking-tight">Lime</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-medium opacity-90">#ABFC43</div>
+                                    <div class="text-[10px] opacity-60 mt-1">R171 G252 B67</div>
+                                </div>
+                            </div>
+                            <div class="rounded-[20px] bg-[#FE304C] text-white aspect-[4/5] p-5 flex flex-col justify-between relative overflow-hidden">
+                                <div>
+                                    <div class="font-anek text-[10px] uppercase tracking-widest text-white/70">Primary · 05</div>
+                                    <div class="text-2xl font-bold mt-1 tracking-tight">Coral</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-medium opacity-90">#FE304C</div>
+                                    <div class="text-[10px] opacity-60 mt-1">R254 G48 B76</div>
+                                </div>
+                            </div>
+                            <div class="rounded-[20px] bg-white text-[#03040C] aspect-[4/5] p-5 flex flex-col justify-between relative overflow-hidden border border-[#E8E5DF]">
+                                <div>
+                                    <div class="font-anek text-[10px] uppercase tracking-widest opacity-70">Primary · 01</div>
+                                    <div class="text-2xl font-bold mt-1 tracking-tight">White</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-medium opacity-90">#FFFFFF</div>
+                                    <div class="text-[10px] opacity-60 mt-1">R255 G255 B255</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Purple scale -->
+                    <div class="relative z-10">
+                        <div class="font-anek text-[11px] uppercase tracking-widest text-[#838383] font-medium mb-4">Escala Purple · gradiente primário</div>
+                        <div class="grid grid-cols-5 md:grid-cols-9 gap-1.5">
+                            <div class="aspect-square rounded-[12px] bg-[#3C1362] flex items-end p-2"><span class="text-[9px] text-white/80 font-anek">900</span></div>
+                            <div class="aspect-square rounded-[12px] bg-[#4C1D95] flex items-end p-2"><span class="text-[9px] text-white/80 font-anek">800</span></div>
+                            <div class="aspect-square rounded-[12px] bg-[#5B21B6] flex items-end p-2"><span class="text-[9px] text-white/80 font-anek">700</span></div>
+                            <div class="aspect-square rounded-[12px] bg-[#6D28D9] flex items-end p-2"><span class="text-[9px] text-white/80 font-anek">600</span></div>
+                            <div class="aspect-square rounded-[12px] bg-[#7835F8] flex items-end p-2"><span class="text-[9px] text-white/80 font-anek">500</span></div>
+                            <div class="aspect-square rounded-[12px] bg-[#935CFA] flex items-end p-2"><span class="text-[9px] text-white/80 font-anek">400</span></div>
+                            <div class="aspect-square rounded-[12px] bg-[#AA7EFB] flex items-end p-2"><span class="text-[9px] text-[#3C1362] font-anek">300</span></div>
+                            <div class="aspect-square rounded-[12px] bg-[#C1A0FD] flex items-end p-2"><span class="text-[9px] text-[#3C1362] font-anek">200</span></div>
+                            <div class="aspect-square rounded-[12px] bg-[#D8C1FE] flex items-end p-2"><span class="text-[9px] text-[#3C1362] font-anek">100</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ TYPOGRAPHY ============ -->
+                <section class="px-6 md:px-12 py-16 md:py-24 relative">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-14 relative z-10">
+                        <div class="md:col-span-3">
+                            <span class="font-anek text-xs uppercase tracking-widest font-medium text-[#7835F8]">06 · Tipografia</span>
+                        </div>
+                        <div class="md:col-span-9">
+                            <h2 class="text-3xl md:text-4xl tracking-[-0.03em] text-[#171717] font-bold leading-tight mb-4">
+                                Competência técnica + <span class="font-serif-italic font-normal text-[#7835F8]">aproximação humana</span>.
+                            </h2>
+                            <p class="text-base text-[#3D3D3D] leading-relaxed max-w-3xl" style="font-size: 15px">
+                                Inter para interface e documentação — credibilidade técnica sem ser fria. Source Serif 4 para manifestos e títulos emocionais — humaniza a comunicação. O equilíbrio reflete os arquétipos Criador + Sábio + Companheiro.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Inter -->
+                        <div class="rounded-[24px] bg-white border border-[#E8E5DF] p-8 relative overflow-hidden">
+                            <div class="flex items-baseline justify-between mb-6">
+                                <div>
+                                    <div class="font-anek text-[10px] uppercase tracking-widest text-[#838383]">Primária · Interface</div>
+                                    <h3 class="text-3xl font-bold tracking-tight text-[#171717] mt-1">Inter</h3>
+                                </div>
+                                <div class="font-anek text-xs text-[#7835F8]">Sans-serif · Humanist</div>
+                            </div>
+                            <div class="font-['Inter',sans-serif] text-7xl font-extrabold tracking-[-0.04em] text-[#03040C] leading-none mb-6">Aa</div>
+                            <div class="font-['Inter',sans-serif] text-2xl tracking-tight text-[#03040C] mb-6">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</div>
+                            <div class="space-y-2 pt-6 border-t border-[#E8E5DF]">
+                                <div class="flex items-baseline gap-4"><span class="font-anek text-[10px] uppercase tracking-widest text-[#838383] w-24 shrink-0">Light 300</span> <span class="font-['Inter',sans-serif] font-light text-base">Olá! Como está?</span></div>
+                                <div class="flex items-baseline gap-4"><span class="font-anek text-[10px] uppercase tracking-widest text-[#838383] w-24 shrink-0">Regular 400</span> <span class="font-['Inter',sans-serif] font-normal text-base">Olá! Como está?</span></div>
+                                <div class="flex items-baseline gap-4"><span class="font-anek text-[10px] uppercase tracking-widest text-[#838383] w-24 shrink-0">Medium 500</span> <span class="font-['Inter',sans-serif] font-medium text-base">Olá! Como está?</span></div>
+                                <div class="flex items-baseline gap-4"><span class="font-anek text-[10px] uppercase tracking-widest text-[#838383] w-24 shrink-0">Semibold 600</span> <span class="font-['Inter',sans-serif] font-semibold text-base">Olá! Como está?</span></div>
+                                <div class="flex items-baseline gap-4"><span class="font-anek text-[10px] uppercase tracking-widest text-[#838383] w-24 shrink-0">Bold 700</span> <span class="font-['Inter',sans-serif] font-bold text-base">Olá! Como está?</span></div>
+                                <div class="flex items-baseline gap-4"><span class="font-anek text-[10px] uppercase tracking-widest text-[#838383] w-24 shrink-0">Extrabold 800</span> <span class="font-['Inter',sans-serif] font-extrabold text-base">Olá! Como está?</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Source Serif -->
+                        <div class="rounded-[24px] bg-white border border-[#E8E5DF] p-8 relative overflow-hidden">
+                            <div class="flex items-baseline justify-between mb-6">
+                                <div>
+                                    <div class="font-anek text-[10px] uppercase tracking-widest text-[#838383]">Secundária · Editorial</div>
+                                    <h3 class="text-3xl font-bold tracking-tight text-[#171717] mt-1">Source Serif 4</h3>
+                                </div>
+                                <div class="font-anek text-xs text-[#7835F8]">Serif · Modern</div>
+                            </div>
+                            <div class="font-source text-7xl font-normal italic text-[#03040C] leading-none mb-6">Aa</div>
+                            <div class="font-source text-2xl tracking-tight text-[#03040C] mb-6">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</div>
+                            <div class="pt-6 border-t border-[#E8E5DF]">
+                                <div class="font-anek text-[10px] uppercase tracking-widest text-[#838383] mb-3">Aplicação</div>
+                                <p class="font-source italic text-xl text-[#171717] leading-relaxed">
+                                    "Transformamos visões em soluções digitais, complexidade em simplicidade, isolamento em colaboração."
+                                </p>
+                                <div class="font-anek text-[11px] text-[#707070] mt-3">Para manifestos, citações, títulos emocionais</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ APPLICATIONS ============ -->
+                <section class="px-6 md:px-12 py-16 md:py-24 relative bg-[#F5F5F5]">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-14 relative z-10">
+                        <div class="md:col-span-3">
+                            <span class="font-anek text-xs uppercase tracking-widest font-medium text-[#7835F8]">07 · Aplicações</span>
+                        </div>
+                        <div class="md:col-span-9">
+                            <h2 class="text-3xl md:text-4xl tracking-[-0.03em] text-[#171717] font-bold leading-tight mb-4">
+                                A marca <span class="font-serif-italic font-normal text-[#7835F8]">em uso</span>.
+                            </h2>
+                            <p class="text-base text-[#3D3D3D] leading-relaxed max-w-3xl" style="font-size: 15px">
+                                Banner, social, favicon, dashboard. O sistema é responsivo — mantém presença consistente em diferentes contextos visuais sem perder força.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <!-- Banner -->
+                        <div class="md:col-span-2 rounded-[24px] bg-gradient-to-br from-[#7835F8] to-[#03040C] aspect-[16/9] relative overflow-hidden grain p-10 flex flex-col justify-between text-white">
+                            <div class="flex items-center justify-between">
+                                <svg width="36" height="36" viewBox="0 0 96 96" fill="none">
+                                    <rect x="4" y="4" width="24" height="24" rx="6" fill="white"/>
+                                    <rect x="36" y="4" width="24" height="24" rx="6" fill="white" opacity="0.4"/>
+                                    <rect x="68" y="4" width="24" height="24" rx="6" fill="white" opacity="0.2"/>
+                                    <rect x="4" y="36" width="24" height="24" rx="6" fill="white" opacity="0.4"/>
+                                    <rect x="36" y="36" width="24" height="24" rx="6" fill="#ABFC43"/>
+                                    <rect x="68" y="36" width="24" height="24" rx="6" fill="white" opacity="0.4"/>
+                                    <rect x="4" y="68" width="24" height="24" rx="6" fill="white" opacity="0.2"/>
+                                    <rect x="36" y="68" width="24" height="24" rx="6" fill="white" opacity="0.4"/>
+                                    <rect x="68" y="68" width="24" height="24" rx="6" fill="#FE304C"/>
+                                </svg>
+                                <div class="font-anek text-[10px] uppercase tracking-widest text-white/70">Banner · institucional</div>
+                            </div>
+                            <div>
+                                <div class="font-['Inter',sans-serif] text-3xl md:text-5xl font-extrabold tracking-[-0.04em] leading-[0.95] mb-4">Desenvolva mais rápido.<br>Governe melhor.<br><span class="text-[#ABFC43]">Entregue com confiança.</span></div>
+                                <div class="text-sm text-white/70 max-w-md">Com o PAS você mantém controle total sobre a arquitetura, reduz dependências técnicas e entrega resultados mensuráveis.</div>
+                            </div>
+                        </div>
+
+                        <!-- Social profile -->
+                        <div class="rounded-[24px] bg-white border border-[#E8E5DF] aspect-[16/9] md:aspect-auto relative overflow-hidden">
+                            <div class="h-1/3 bg-gradient-to-r from-[#7835F8] to-[#03040C] relative">
+                                <svg viewBox="0 0 200 80" class="absolute inset-0 w-full h-full opacity-50">
+                                    <g fill="white" opacity="0.3">
+                                        <rect x="10" y="10" width="8" height="8" rx="2"/>
+                                        <rect x="30" y="10" width="8" height="8" rx="2"/>
+                                        <rect x="170" y="10" width="8" height="8" rx="2"/>
+                                        <rect x="10" y="60" width="8" height="8" rx="2"/>
+                                        <rect x="180" y="60" width="8" height="8" rx="2"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="px-5 pb-5 -mt-8 relative">
+                                <div class="w-16 h-16 rounded-2xl bg-[#03040C] border-4 border-white flex items-center justify-center mb-3">
+                                    <svg width="36" height="36" viewBox="0 0 96 96" fill="none">
+                                        <rect x="4" y="4" width="24" height="24" rx="6" fill="#7835F8"/>
+                                        <rect x="36" y="4" width="24" height="24" rx="6" fill="white"/>
+                                        <rect x="68" y="4" width="24" height="24" rx="6" fill="#7835F8" opacity="0.4"/>
+                                        <rect x="4" y="36" width="24" height="24" rx="6" fill="white"/>
+                                        <rect x="36" y="36" width="24" height="24" rx="6" fill="#ABFC43"/>
+                                        <rect x="68" y="36" width="24" height="24" rx="6" fill="white"/>
+                                        <rect x="4" y="68" width="24" height="24" rx="6" fill="#7835F8" opacity="0.4"/>
+                                        <rect x="36" y="68" width="24" height="24" rx="6" fill="#7835F8"/>
+                                        <rect x="68" y="68" width="24" height="24" rx="6" fill="#FE304C"/>
+                                    </svg>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <div class="font-bold text-[#171717]">PAS</div>
+                                        <div class="text-xs text-[#707070]">@plataformapas</div>
+                                    </div>
+                                    <button class="bg-[#7835F8] text-white text-xs font-semibold px-4 py-1.5 rounded-full">Seguir</button>
+                                </div>
+                                <p class="text-xs text-[#3D3D3D] mt-3 leading-relaxed">Acelere o ciclo de desenvolvimento sem perder a qualidade. Brasil · plataformapas.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product UI -->
+                    <div class="rounded-[24px] bg-white border border-[#E8E5DF] overflow-hidden">
+                        <div class="flex items-center gap-3 px-6 py-4 bg-[#FAFAFA] border-b border-[#E8E5DF]">
+                            <div class="flex gap-1.5">
+                                <div class="w-2.5 h-2.5 rounded-full bg-[#DDDDDD]"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-[#DDDDDD]"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-[#DDDDDD]"></div>
+                            </div>
+                            <span class="ml-4 font-anek text-xs text-[#838383] uppercase tracking-widest font-medium">app.plataformapas.com · Architecture Studio</span>
+                            <span class="ml-auto font-anek text-[10px] text-[#7835F8] uppercase tracking-widest font-medium hidden md:inline">UI mockup</span>
+                        </div>
+                        <div class="grid grid-cols-12 min-h-[400px]">
+                            <!-- Sidebar -->
+                            <div class="col-span-3 bg-[#03040C] text-white p-5 flex flex-col gap-2">
+                                <div class="flex items-center gap-2 mb-6">
+                                    <svg width="28" height="28" viewBox="0 0 96 96" fill="none">
+                                        <rect x="4" y="4" width="24" height="24" rx="6" fill="#7835F8"/>
+                                        <rect x="36" y="4" width="24" height="24" rx="6" fill="white"/>
+                                        <rect x="68" y="4" width="24" height="24" rx="6" fill="#7835F8" opacity="0.4"/>
+                                        <rect x="4" y="36" width="24" height="24" rx="6" fill="white"/>
+                                        <rect x="36" y="36" width="24" height="24" rx="6" fill="#ABFC43"/>
+                                        <rect x="68" y="36" width="24" height="24" rx="6" fill="white"/>
+                                        <rect x="4" y="68" width="24" height="24" rx="6" fill="#7835F8" opacity="0.4"/>
+                                        <rect x="36" y="68" width="24" height="24" rx="6" fill="#7835F8"/>
+                                        <rect x="68" y="68" width="24" height="24" rx="6" fill="#FE304C"/>
+                                    </svg>
+                                    <div class="font-bold tracking-tight">PAS</div>
+                                </div>
+                                <div class="text-[10px] font-anek uppercase tracking-widest text-white/40 mb-1">Navegação</div>
+                                <div class="px-3 py-2 rounded-lg bg-[#7835F8] text-white text-xs flex items-center gap-2"><iconify-icon icon="solar:widget-2-linear"></iconify-icon> Workspaces</div>
+                                <div class="px-3 py-2 rounded-lg hover:bg-white/5 text-white/70 text-xs flex items-center gap-2"><iconify-icon icon="solar:layers-linear"></iconify-icon> Soluções</div>
+                                <div class="px-3 py-2 rounded-lg hover:bg-white/5 text-white/70 text-xs flex items-center gap-2"><iconify-icon icon="solar:code-square-linear"></iconify-icon> Integrações</div>
+                                <div class="px-3 py-2 rounded-lg hover:bg-white/5 text-white/70 text-xs flex items-center gap-2"><iconify-icon icon="solar:shield-check-linear"></iconify-icon> Governança</div>
+                                <div class="px-3 py-2 rounded-lg hover:bg-white/5 text-white/70 text-xs flex items-center gap-2"><iconify-icon icon="solar:chart-2-linear"></iconify-icon> Métricas</div>
+                            </div>
+                            <!-- Main content -->
+                            <div class="col-span-9 p-6 md:p-8">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div>
+                                        <div class="font-anek text-[10px] uppercase tracking-widest text-[#838383] mb-1">Workspace · Cliente</div>
+                                        <h3 class="text-2xl font-bold text-[#171717] tracking-tight">Banco Atlas — Onboarding</h3>
+                                    </div>
+                                    <button class="bg-[#7835F8] hover:bg-[#6D28D9] text-white text-xs font-semibold px-4 py-2 rounded-full flex items-center gap-2">
+                                        <iconify-icon icon="solar:rocket-linear"></iconify-icon> Deploy
+                                    </button>
+                                </div>
+                                <div class="grid grid-cols-3 gap-3 mb-6">
+                                    <div class="bg-[#F5F5F5] rounded-2xl p-4">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <div class="w-2 h-2 rounded-full bg-[#ABFC43] pulse-signal"></div>
+                                            <div class="font-anek text-[10px] uppercase tracking-widest text-[#707070]">Online</div>
+                                        </div>
+                                        <div class="text-2xl font-bold text-[#171717]">12.4k</div>
+                                        <div class="text-xs text-[#707070]">requisições/h</div>
+                                    </div>
+                                    <div class="bg-[#F5F5F5] rounded-2xl p-4">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <div class="w-2 h-2 rounded-full bg-[#7835F8]"></div>
+                                            <div class="font-anek text-[10px] uppercase tracking-widest text-[#707070]">Em desenvolvimento</div>
+                                        </div>
+                                        <div class="text-2xl font-bold text-[#171717]">8</div>
+                                        <div class="text-xs text-[#707070]">soluções ativas</div>
+                                    </div>
+                                    <div class="bg-[#F5F5F5] rounded-2xl p-4">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <div class="w-2 h-2 rounded-full bg-[#FE304C]"></div>
+                                            <div class="font-anek text-[10px] uppercase tracking-widest text-[#707070]">Pendente</div>
+                                        </div>
+                                        <div class="text-2xl font-bold text-[#171717]">2</div>
+                                        <div class="text-xs text-[#707070]">revisões técnicas</div>
+                                    </div>
+                                </div>
+                                <div class="bg-[#F5F5F5] rounded-2xl p-4">
+                                    <div class="font-anek text-[10px] uppercase tracking-widest text-[#838383] mb-3">Pipeline · 3 estágios</div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="flex-1 h-9 rounded-lg bg-[#7835F8] flex items-center px-3 text-xs text-white font-medium">Ideação</div>
+                                        <iconify-icon icon="solar:arrow-right-linear" class="text-[#C5C5C5]"></iconify-icon>
+                                        <div class="flex-1 h-9 rounded-lg bg-[#ABFC43] flex items-center px-3 text-xs text-[#03040C] font-medium">Construção</div>
+                                        <iconify-icon icon="solar:arrow-right-linear" class="text-[#C5C5C5]"></iconify-icon>
+                                        <div class="flex-1 h-9 rounded-lg border-2 border-dashed border-[#C5C5C5] flex items-center px-3 text-xs text-[#707070] font-medium">Deploy</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ TESTIMONIAL ============ -->
+                <section class="px-6 md:px-12 py-16 md:py-24 relative">
+                    <div class="max-w-4xl mx-auto relative z-10">
+                        <div class="font-anek text-xs uppercase tracking-widest font-medium text-[#7835F8] mb-6">Resultado</div>
+                        <p class="font-source italic text-3xl md:text-4xl text-[#171717] leading-snug mb-8">
+                            "Trouxemos um briefing técnico cheio de termos e voltamos com uma marca que finalmente explicava o produto para investidores, parceiros e o nosso próprio time. O manual virou parte da operação."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-[#7835F8] flex items-center justify-center font-bold text-white">R</div>
+                            <div>
+                                <div class="text-base font-semibold text-[#171717]">Rafael Barreto</div>
+                                <div class="font-anek text-xs uppercase tracking-widest text-[#707070]">Head de Arquitetura · PAS</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ CTA ============ -->
+                <section class="px-6 md:px-12 py-16 md:py-24 relative bg-[#F25042] text-white grain overflow-hidden">
+                    <div class="relative z-10 max-w-3xl mx-auto text-center">
+                        <span class="font-anek text-xs uppercase tracking-widest text-white/80 mb-6 block">Vamos conversar?</span>
+                        <h2 class="text-4xl md:text-5xl tracking-[-0.03em] font-bold leading-tight mb-6">
+                            Nunca foi tão fácil criar uma <span class="font-serif-italic font-normal text-white/90">identidade visual</span> que sustenta a marca.
+                        </h2>
+                        <p class="text-base text-white/80 mb-10 max-w-xl mx-auto" style="font-size: 15px">
+                            Sua agência atual, sua versão 03 da página, sua confusão entre o que você diz e o que o público entende — a Lynz entra exatamente aí.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <a href="index.html#contato" class="bg-white text-[#F25042] hover:bg-white/90 px-7 py-3.5 text-sm font-semibold rounded-full inline-flex items-center justify-center gap-3 transition-colors">
+                                Falar com Leo (Founder) <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                            </a>
+                            <a href="index.html#trabalhos" class="bg-transparent border border-white/30 hover:bg-white/10 text-white px-7 py-3.5 text-sm font-semibold rounded-full inline-flex items-center justify-center gap-3 transition-colors">
+                                Ver outros projetos
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ FOOTER ============ -->
+                <footer class="bg-[#040416] text-white px-6 md:px-12 py-14 md:py-16 rounded-b-[31px]">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-10 pb-10 border-b border-white/10">
+                        <div class="col-span-2 md:col-span-1">
+                            <svg width="88" height="49" viewBox="0 0 88 49" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-8 w-auto mb-4">
+                                <path d="M3.95996 25.48H1.03992C0.465541 25.48 0 25.9456 0 26.52V29.44C0 30.0144 0.465541 30.48 1.03992 30.48H3.95996C4.53434 30.48 5 30.0144 5 29.44V26.52C5 25.9456 4.53434 25.48 3.95996 25.48Z" fill="#F25042"/>
+                                <path d="M11.8999 0H8.25989C7.87989 0 7.57996 0.299993 7.57996 0.679993V29.8C7.57996 30.18 7.87989 30.48 8.25989 30.48H11.8999C12.2799 30.48 12.58 30.18 12.58 29.8V0.679993C12.58 0.299993 12.2799 0 11.8999 0Z" fill="#F25042"/>
+                                <path d="M82.5 10.6H69.25C68.28 10.6 67.5 11.38 67.5 12.35V15.6H85.48L80.73 16.04L76.3199 18.4L71.9099 20.76L68.6499 22.49C67.9399 22.87 67.5 23.6 67.5 24.4V30.6H85.6799C86.6899 30.6 87.5 29.78 87.5 28.78V25.6H69.5399L74.2699 25.16L78.6799 22.8L83.09 20.44L86.22 18.78C87.01 18.36 87.5 17.54 87.5 16.65V10.6H82.5Z" fill="#F25042"/>
+                                <path d="M32.6499 16.46L31.37 19.23L29.2699 23.77L27.97 26.6L29.3999 30.01L26.24 23.78L24.1399 19.24L22.0399 14.7L20.2899 10.9C20.1699 10.65 19.9199 10.49 19.6399 10.49H15.7C15.18 10.49 14.8399 11.03 15.0499 11.5L15.3999 12.26L17.5 16.8L19.6 21.34L21.7 25.88L23.7999 30.42L23.83 30.49H26.1799L25.09 32.86L22.99 37.4L21.6799 40.3H26.22C26.81 40.3 27.35 39.96 27.59 39.42L28.3099 37.85L29.62 34.95L31.72 30.41L33.82 25.87L35.9199 21.33L38.0199 16.79L38.62 15.48H34.1899C33.5299 15.48 32.9399 15.86 32.6599 16.46H32.6499Z" fill="#F25042"/>
+                                <path d="M58 10.48H42C40.9 10.48 40 11.38 40 12.48V30.48H45V15.48H60V12.48C60 11.38 59.1 10.48 58 10.48Z" fill="#F25042"/>
+                                <path d="M63 15.48H60V30.48H65V17.48C65 16.38 64.1 15.48 63 15.48Z" fill="#F25042"/>
+                                <path d="M38.5999 44.86C37.9699 44.43 37.4699 43.82 37.1199 43.05C36.7699 42.28 36.5898 41.37 36.5898 40.34C36.5898 39.31 36.7699 38.41 37.1199 37.64C37.4699 36.87 37.9699 36.27 38.5999 35.84C39.2299 35.41 39.9598 35.2 40.7798 35.2C41.3798 35.2 41.9298 35.32 42.4398 35.55C42.9398 35.78 43.3699 36.11 43.7299 36.53C44.0899 36.95 44.3498 37.45 44.5098 38.02H44.5298V31.5H45.2698V45.35H44.5298V42.76H44.4799C44.3099 43.31 44.0498 43.79 43.6898 44.2C43.3298 44.61 42.9098 44.93 42.4098 45.16C41.9198 45.39 41.3698 45.51 40.7798 45.51C39.9498 45.51 39.2198 45.29 38.5898 44.86H38.5999Z" fill="white"/>
+                                <path d="M49.1798 44.89C48.5098 44.48 47.9998 43.89 47.6298 43.11C47.2598 42.34 47.0798 41.42 47.0798 40.36C47.0798 39.29 47.2598 38.37 47.6298 37.6C47.9898 36.83 48.4998 36.23 49.1598 35.82C49.8098 35.4 50.5698 35.2 51.4298 35.2C52.2898 35.2 53.0498 35.4 53.6998 35.81C54.3498 36.22 54.8498 36.79 55.2098 37.52C55.5698 38.25 55.7499 39.12 55.7499 40.12V40.47H47.4598V39.85H55.4098L55.0298 40.36V40.11C55.0298 39.23 54.8798 38.48 54.5698 37.84C54.2698 37.21 53.8398 36.72 53.2998 36.38C52.7598 36.04 52.1398 35.87 51.4298 35.87C50.7198 35.87 50.0998 36.04 49.5598 36.39C49.0198 36.74 48.5998 37.22 48.2898 37.86C47.9798 38.49 47.8298 39.25 47.8298 40.12V40.37C47.8298 41.33 47.9898 42.14 48.2998 42.81C48.6098 43.48 49.0499 43.98 49.6099 44.33C50.1699 44.68 50.8198 44.85 51.5598 44.85C52.1398 44.85 52.6599 44.76 53.1099 44.58C53.5599 44.4 53.9299 44.14 54.2299 43.79C54.5299 43.45 54.7399 43.04 54.8699 42.58L54.8898 42.5H55.6398L55.6199 42.59C55.5199 43.04 55.3499 43.44 55.1199 43.8C54.8899 44.16 54.5899 44.47 54.2399 44.73C53.8899 44.99 53.4898 45.18 53.0298 45.32C52.5698 45.46 52.0898 45.53 51.5598 45.53C50.6598 45.53 49.8698 45.32 49.2098 44.91L49.1798 44.89Z" fill="white"/>
+                                <path d="M58.8198 45.13C58.2698 44.88 57.8299 44.53 57.4899 44.08C57.1499 43.64 56.9498 43.12 56.8898 42.55V42.46H57.6199V42.55C57.7299 43.23 58.0499 43.78 58.6099 44.22C59.1699 44.65 59.8698 44.87 60.7098 44.87C61.2898 44.87 61.7898 44.78 62.2198 44.61C62.6498 44.43 62.9899 44.19 63.2299 43.87C63.4699 43.55 63.5999 43.19 63.5999 42.78C63.5999 42.24 63.4298 41.82 63.0898 41.52C62.7498 41.22 62.1799 40.97 61.3699 40.79L59.9698 40.46C59.3398 40.31 58.8198 40.12 58.4098 39.89C57.9998 39.66 57.6899 39.39 57.4999 39.07C57.3099 38.75 57.2098 38.37 57.2098 37.94C57.2098 37.4 57.3598 36.93 57.6498 36.52C57.9398 36.11 58.3399 35.8 58.8499 35.56C59.3599 35.33 59.9399 35.21 60.5999 35.21C61.2799 35.21 61.8798 35.33 62.3898 35.58C62.8998 35.83 63.3099 36.17 63.6199 36.61C63.9299 37.05 64.1198 37.57 64.1798 38.17V38.26H63.4698V38.19C63.3598 37.49 63.0598 36.92 62.5598 36.5C62.0598 36.08 61.3998 35.86 60.5898 35.86C60.0798 35.86 59.6198 35.95 59.2198 36.12C58.8198 36.3 58.5098 36.54 58.2798 36.85C58.0598 37.16 57.9398 37.51 57.9398 37.9C57.9398 38.23 58.0198 38.51 58.1698 38.74C58.3198 38.98 58.5598 39.18 58.8898 39.35C59.2198 39.52 59.6498 39.67 60.1798 39.8L61.5798 40.13C62.5598 40.36 63.2598 40.68 63.6898 41.09C64.1198 41.5 64.3298 42.05 64.3298 42.74C64.3298 43.29 64.1699 43.78 63.8599 44.19C63.5499 44.6 63.1198 44.94 62.5798 45.17C62.0398 45.41 61.4098 45.53 60.6998 45.53C59.9898 45.53 59.3498 45.4 58.7998 45.15L58.8198 45.13Z" fill="white"/>
+                                <path d="M66.0598 33.24C65.9398 33.13 65.8898 32.99 65.8898 32.84C65.8898 32.69 65.9498 32.55 66.0598 32.44C66.1798 32.33 66.3098 32.28 66.4598 32.28C66.6098 32.28 66.7599 32.33 66.8699 32.44C66.9799 32.55 67.0398 32.68 67.0398 32.84C67.0398 33 66.9799 33.13 66.8699 33.24C66.7599 33.35 66.6198 33.41 66.4598 33.41C66.2998 33.41 66.1698 33.35 66.0598 33.24ZM66.0898 35.36H66.8298V45.34H66.0898V35.36Z" fill="white"/>
+                                <path d="M71.2399 48.54C70.6999 48.32 70.2498 48.03 69.9098 47.67C69.5698 47.3 69.3298 46.91 69.1998 46.47L69.1798 46.4H69.9398L69.9698 46.48C70.1498 46.95 70.5098 47.35 71.0598 47.69C71.6098 48.03 72.3198 48.2 73.1898 48.2C74.2498 48.2 75.0798 47.92 75.6798 47.36C76.2798 46.8 76.5798 46.04 76.5798 45.08V42.69H76.5598C76.4098 43.22 76.1598 43.69 75.8198 44.11C75.4798 44.53 75.0498 44.87 74.5398 45.11C74.0398 45.36 73.4799 45.48 72.8599 45.48C72.0299 45.48 71.2998 45.27 70.6598 44.84C70.0298 44.41 69.5298 43.82 69.1798 43.05C68.8198 42.28 68.6498 41.38 68.6498 40.35V40.33C68.6498 39.31 68.8298 38.42 69.1898 37.65C69.5498 36.88 70.0498 36.28 70.6798 35.85C71.3098 35.42 72.0499 35.21 72.8699 35.21C73.4799 35.21 74.0398 35.33 74.5398 35.59C75.0398 35.84 75.4598 36.18 75.8098 36.61C76.1598 37.04 76.4098 37.52 76.5598 38.06H76.5798V35.38H77.3198V45.14C77.3198 45.9 77.1498 46.56 76.8198 47.12C76.4898 47.68 76.0098 48.11 75.3898 48.42C74.7698 48.73 74.0398 48.88 73.1798 48.88C72.4398 48.88 71.7899 48.77 71.2499 48.55L71.2399 48.54Z" fill="white"/>
+                                <path d="M79.5098 35.36H80.2499V37.43H80.2798C80.5098 36.79 80.9198 36.26 81.5198 35.84C82.1198 35.42 82.8498 35.21 83.7198 35.21C84.8398 35.21 85.7199 35.55 86.3599 36.22C86.9999 36.9 87.3198 37.84 87.3198 39.07V45.35H86.5798V39.16C86.5798 38.09 86.3098 37.28 85.7698 36.72C85.2298 36.16 84.4898 35.89 83.5298 35.89C82.8698 35.89 82.2898 36.04 81.7998 36.33C81.2998 36.62 80.9198 37.03 80.6398 37.56C80.3598 38.09 80.2299 38.7 80.2299 39.39V45.35H79.4899V35.37L79.5098 35.36Z" fill="white"/>
+                            </svg>
+                            <p class="text-sm text-white/50 leading-relaxed max-w-xs">Parceiro de Produtos Digitais para Startups, Empresas e Founders.</p>
+                        </div>
+                        <div>
+                            <div class="font-anek text-[11px] font-semibold text-white/40 uppercase tracking-widest mb-4">Serviços</div>
+                            <a class="block text-sm text-white/70 mb-3 hover:text-[#F25042] transition-colors cursor-pointer">Branding</a>
+                            <a class="block text-sm text-white/70 mb-3 hover:text-[#F25042] transition-colors cursor-pointer">Design de produto</a>
+                            <a class="block text-sm text-white/70 mb-3 hover:text-[#F25042] transition-colors cursor-pointer">MVPs</a>
+                            <a class="block text-sm text-white/70 mb-3 hover:text-[#F25042] transition-colors cursor-pointer">Consultoria UI/UX</a>
+                        </div>
+                        <div>
+                            <div class="font-anek text-[11px] font-semibold text-white/40 uppercase tracking-widest mb-4">Estúdio</div>
+                            <a href="index.html" class="block text-sm text-white/70 mb-3 hover:text-[#F25042] transition-colors cursor-pointer">Sobre Leo</a>
+                            <a href="index.html#trabalhos" class="block text-sm text-white/70 mb-3 hover:text-[#F25042] transition-colors cursor-pointer">Work</a>
+                            <a class="block text-sm text-white/70 mb-3 hover:text-[#F25042] transition-colors cursor-pointer">Cartas da Lynz</a>
+                            <a class="block text-sm text-white/70 mb-3 hover:text-[#F25042] transition-colors cursor-pointer">Clientes</a>
+                        </div>
+                        <div>
+                            <div class="font-anek text-[11px] font-semibold text-white/40 uppercase tracking-widest mb-4">Contato</div>
+                            <a class="block text-sm text-white/70 mb-3 hover:text-[#F25042] transition-colors cursor-pointer">@lynz.design</a>
+                            <a class="block text-sm text-white/70 mb-3 hover:text-[#F25042] transition-colors cursor-pointer">leo@lynz.com.br</a>
+                            <a class="block text-sm text-white/70 mb-3 hover:text-[#F25042] transition-colors cursor-pointer">Agendar conversa</a>
+                            <a class="block text-sm text-white/70 mb-3 hover:text-[#F25042] transition-colors cursor-pointer">lynz.com.br</a>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <span class="text-xs text-white/30">®copyright 2026 Lynz Design. Todos os direitos reservados.</span>
+                        <span class="text-sm text-white/50 tracking-[-0.04em] font-medium">@lynz.design — Leonardo Lins</span>
+                    </div>
+                </footer>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.from(".scroll-mask-reveal", {
+            autoAlpha: 0,
+            y: 20,
+            duration: 0.9,
+            ease: "expo.out",
+            stagger: 0.04,
+            scrollTrigger: { trigger: "body", start: "top 80%" }
+        });
+    </script>
+</body>
+</html>
